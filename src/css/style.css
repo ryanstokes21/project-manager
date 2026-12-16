@@ -1,15 +1,40 @@
+@import url(./reset.css);
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Backgrounds */
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f4f4f5;
+
+  /* Text */
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  /* Brand */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-text: #ffffff;
+  --accent: #8b5cf6;
+
+  /* Navigation */
+  --nav-bg: #ffffff;
+  --nav-text: #71717a;
+  --nav-hover: #f4f4f5;
+  --nav-active-bg: #ede9fe;
+  --nav-active-text: #7c3aed;
+
+  /* Borders */
+  --border: #e4e4e7;
+
+  /* Status */
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  /* Shadows */
+  --shadow: 0 4px 12px rgb(0 0 0 / 8%);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -32,24 +57,100 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+    /* Backgrounds */
+    --bg-primary: #18181b;
+    --bg-secondary: #27272a;
+    --bg-tertiary: #3f3f46;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    /* Text */
+    --text-primary: #fafafa;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+
+    /* Brand */
+    --primary: #7c3aed;
+    --primary-hover: #6d28d9;
+    --primary-text: #ffffff;
+    --accent: #a78bfa;
+
+    /* Navigation */
+    --nav-bg: #27272a;
+    --nav-text: #a1a1aa;
+    --nav-hover: #3f3f46;
+    --nav-active-bg: #3b285e;
+    --nav-active-text: #c4b5fd;
+
+    /* Borders */
+    --border: #3f3f46;
+
+    /* Status */
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --info: #60a5fa;
+
+    /* Shadows */
+    --shadow: 0 4px 12px rgb(0 0 0 / 25%);
   }
 }
 
 #app {
-  grid
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.sidebar {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  z-index: 1000;
+  border-radius: 50px;
+  padding: 0.5rem;
+  background-color: var(--nav-bg);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: none;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: space-around;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+  color: var(--nav-text);
+  border-radius: 50px;
+  padding: 0.875rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.nav-item.active {
+  background-color: var(--nav-active-bg);
+  color: var(--nav-active-text);
+}
+
+@media (hover: hover) {
+  .nav-list button:hover {
+    background: var(--nav-hover);
+  }
+}
+
+.nav-icon {
+  width: 2.3rem;
+  fill: currentColor;
+}
+
+.nav-text {
+  display: none;
 }
