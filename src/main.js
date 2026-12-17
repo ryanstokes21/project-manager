@@ -6,13 +6,24 @@ import { initProjects } from './views/projects.js';
 import { initTask } from './views/task.js';
 import { initCalendar } from './views/calender.js';
 
+const app = document.getElementById('app');
 const appContent = document.getElementById('main-content');
 const buttons = document.querySelectorAll('button[data-view]');
+const sidebarToggle = document.querySelector('.sidebar-toggle');
 
 buttons.forEach((button) => {
   button.addEventListener('click', () => {
     renderView(button.dataset.view);
   });
+});
+
+sidebarToggle.addEventListener('click', () => {
+  const collapsed = app.classList.toggle('is-collapsed');
+  sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+  sidebarToggle.setAttribute(
+    'aria-label',
+    collapsed ? 'Expand sidebar' : 'Collapse sidebar',
+  );
 });
 
 function renderView(view) {

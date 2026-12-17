@@ -3,6 +3,26 @@
     grid-template-columns: 250px minmax(0, 1fr);
   }
 
+  #app.is-collapsed {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  #app.is-collapsed .nav-text {
+    display: none;
+  }
+
+  #app.is-collapsed .nav-item {
+    justify-content: center;
+  }
+
+  #app.is-collapsed .sidebar-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  #app.is-collapsed .logo {
+    font-size: 2rem;
+  }
+
   .sidebar {
     position: sticky;
     top: 0;
@@ -31,6 +51,7 @@
     width: 1.6rem;
     fill: var(--primary);
   }
+
   .logo {
     display: block;
     font-size: 3rem;
