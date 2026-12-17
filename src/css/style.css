@@ -154,3 +154,7 @@
 .nav-text {
   display: none;
 }
+
+.sidebar-toggle {
+  display: none;
+}

@@ -13,8 +13,24 @@
     max-width: none;
     height: 100dvh;
     border-radius: 0;
+
+    display: flex;
+    flex-direction: column;
   }
 
+  .sidebar-toggle {
+    display: flex;
+    margin-top: auto;
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .toggle-icon {
+    width: 1.6rem;
+    fill: var(--primary);
+  }
   .logo {
     display: block;
     font-size: 3rem;
@@ -31,8 +47,6 @@
 
   .nav-list {
     flex-direction: column;
-    align-items: stretch;
-    justify-content: start;
   }
 
   .nav-item {
