@@ -29,7 +29,13 @@ function renderView(view) {
     case 'calendar':
       initCalendar(appContent);
       break;
+    default:
+      return;
   }
+
+  buttons.forEach((button) => {
+    button.classList.toggle('active', button.dataset.view === view);
+  });
 }
 
 renderView('dashboard');
