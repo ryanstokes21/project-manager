@@ -1,0 +1,51 @@
+@media (min-width: 768px) {
+  #app {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .logo {
+    display: block;
+    font-size: 3rem;
+    text-align: center;
+    color: var(--text-primary);
+    font-weight: bold;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+
+    span {
+      color: var(--primary);
+    }
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: start;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+  }
+
+  .nav-icon {
+    width: 1.6rem;
+  }
+
+  .nav-text {
+    display: block;
+  }
+}
