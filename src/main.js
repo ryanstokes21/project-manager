@@ -1,2 +1,35 @@
 import './css/style.css';
 import './css/responsive.css';
+
+import { initDashboard } from './views/dashboard.js';
+import { initProjects } from './views/projects.js';
+import { initTask } from './views/task.js';
+import { initCalendar } from './views/calender.js';
+
+const appContent = document.getElementById('main-content');
+const buttons = document.querySelectorAll('button[data-view]');
+
+buttons.forEach((button) => {
+  button.addEventListener('click', () => {
+    renderView(button.dataset.view);
+  });
+});
+
+function renderView(view) {
+  switch (view) {
+    case 'dashboard':
+      initDashboard(appContent);
+      break;
+    case 'projects':
+      initProjects(appContent);
+      break;
+    case 'task':
+      initTask(appContent);
+      break;
+    case 'calendar':
+      initCalendar(appContent);
+      break;
+  }
+}
+
+renderView('dashboard');
