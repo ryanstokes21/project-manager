@@ -4,7 +4,8 @@ import './css/responsive.css';
 import { initDashboard } from './views/dashboard.js';
 import { initProjects } from './views/projects.js';
 import { initTask } from './views/task.js';
-import { initCalendar } from './views/calender.js';
+import { initIdeas } from './views/ideas.js';
+import { initSettings } from './views/settings.js';
 
 const app = document.getElementById('app');
 const appContent = document.getElementById('main-content');
@@ -37,9 +38,11 @@ function renderView(view) {
     case 'task':
       initTask(appContent);
       break;
-    case 'calendar':
-      initCalendar(appContent);
+    case 'ideas':
+      initIdeas(appContent);
       break;
+    case 'settings':
+      initSettings(appContent);
     default:
       return;
   }

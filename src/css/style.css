@@ -152,6 +152,10 @@
   fill: currentColor;
 }
 
+.nav-icon[fill='none'] {
+  fill: none;
+}
+
 .nav-text {
   display: none;
 }
