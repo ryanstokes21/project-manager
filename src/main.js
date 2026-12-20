@@ -43,6 +43,7 @@ function renderView(view) {
       break;
     case 'settings':
       initSettings(appContent);
+      break;
     default:
       return;
   }

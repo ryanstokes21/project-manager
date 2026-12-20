@@ -145,6 +145,11 @@
   .nav-list button:hover {
     background: var(--nav-hover);
   }
+
+  .action-btn:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.03);
+  }
 }
 
 .nav-icon {
@@ -162,4 +167,36 @@
 
 .sidebar-toggle {
   display: none;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 1rem 2rem 1rem;
+}
+
+.action-btn {
+  background-color: var(--primary);
+  columns: var(--text-primary);
+  border: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition:
+    background-color 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+#projects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 2rem;
+  padding: clamp(1rem, 2vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
 }

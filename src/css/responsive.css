@@ -1,6 +1,7 @@
 @media (min-width: 768px) {
   #app {
     grid-template-columns: 250px minmax(0, 1fr);
+    gap: 0;
   }
 
   #app.is-collapsed {
@@ -82,5 +83,10 @@
 
   .nav-text {
     display: block;
+  }
+
+  /* projects page */
+
+  #projects-list {
   }
 }
