@@ -101,6 +101,8 @@
 
       <main id="main-content"></main>
 
+
+      <!-- View Templates -->
       <template id="dashboard">
         <header class="page-header">
           <h1>Dashboard</h1>
@@ -124,9 +126,25 @@
         </header>
 
         <section id="projects-list" aria-label="Project list">
-          <p class="empty-state">
-            You haven't created any projects yet.
-          </p>
+           <div class="empty-state">
+            <svg
+              class="empty-state-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 10v6m-3-3h6"/>
+              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-1L9.6 4A2 2 0 0 0 8 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+            </svg>
+
+            <h2>No projects yet</h2>
+            <p>Create your first project to get started.</p>
+          </div>
         </section>
       </template>
 
@@ -158,6 +176,102 @@
           <h1>Settings</h1>
         </header>
       </template>
+
+      <!-- Form Templates -->
+       <template id="project-form">
+        <header class="form-header">
+          <h1>Create Project</h1>
+          <p>Enter the basic information about your new project.</p>
+        </header>
+
+        <form id="create-project-form" class="form-container">
+          <div class="form-group">
+            <label for="project-name">Project Name</label>
+            <input type="text" name="project-name" id="project-name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="project-description">description</label>
+            <textarea name="project-description" id="project-description"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="project-type">Project Type</label>
+             <select id="project-type" name="type" required>
+              <option value="" disabled selected>Select project type</option>
+
+              <optgroup label="Application Development">
+                <option value="website">Website</option>
+                <option value="web-app">Web Application</option>
+                <option value="mobile-app">Mobile Application</option>
+                <option value="desktop-app">Desktop Application</option>
+              </optgroup>
+
+              <optgroup label="Services & Developer Tools">
+                <option value="software-service">Software Service</option>
+                <option value="developer-tool">Developer Tool</option>
+                <option value="library-framework">Library / Framework</option>
+                <option value="automation">Automation</option>
+                <option value="plugin-extension">Plugin / Extension</option>
+              </optgroup>
+
+              <optgroup label="Game Development">
+                <option value="game">Game</option>
+                <option value="game-mod">Game Mod</option>
+              </optgroup>
+
+              <optgroup label="AI & Data">
+                <option value="ai-ml">AI / Machine Learning</option>
+                <option value="data-engineering">Data Engineering</option>
+              </optgroup>
+
+              <optgroup label="Systems & Infrastructure">
+                <option value="embedded-system">Embedded System</option>
+                <option value="system-software">System Software</option>
+                <option value="infrastructure">Infrastructure</option>
+              </optgroup>
+
+              <optgroup label="Miscellaneous">
+                <option value="other">Other</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="project-status">Status</label>
+            <select name="project-status" id="project-status" required>
+              <option value="planning">Planning</option>
+              <option value="in-progress">In Progress</option>
+              <option value="on-hold">On Hold</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="project-priority">Priority</label>
+            <select name="project-priority" id="project-priority" required>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="project-start">Start Date</label>
+            <input type="date" name="project-start" id="project-start">
+          </div>
+
+          <div class="form-group">
+            <label for="project-target-end">Target Completion Date</label>
+            <input type="date" name="project-target-end" id="project-target-end">
+          </div>
+
+          <div class="form-controls">
+            <button type="button" id="cancel-btn">Cancel</button>
+            <button type="submit" id="submit-btn">Create Project</button>
+          </div>
+        </form>
+       </template>
     </div>
 
     <script type="module" src="/src/main.js"></script>
