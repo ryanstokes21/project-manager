@@ -148,6 +148,23 @@
         </section>
       </template>
 
+      <template id="project-card">
+        <article class="project-card">
+          <header class="project-card-header"> 
+            <h2 class="project-name"></h2>
+            <span class="project-status"></span>
+          </header>
+
+          <p class="project-description"></p>
+          <span class="project-type"></span>
+          <span class="project-priority"></span>
+
+          <footer class="project-card-footer">
+            <button type="button" class="view-project">View Project</button>
+          </footer>
+        </article>
+      </template>
+
       <template id="ideas">
         <header class="page-header">
           <h1>Ideas</h1>
@@ -187,12 +204,12 @@
         <form id="create-project-form" class="form-container">
           <div class="form-group">
             <label for="project-name">Project Name</label>
-            <input type="text" name="project-name" id="project-name" required>
+            <input type="text" name="name" id="project-name" required>
           </div>
 
           <div class="form-group">
             <label for="project-description">description</label>
-            <textarea name="project-description" id="project-description"></textarea>
+            <textarea name="description" id="project-description"></textarea>
           </div>
 
           <div class="form-group">
@@ -239,7 +256,7 @@
 
           <div class="form-group">
             <label for="project-status">Status</label>
-            <select name="project-status" id="project-status" required>
+            <select name="status" id="project-status" required>
               <option value="planning">Planning</option>
               <option value="in-progress">In Progress</option>
               <option value="on-hold">On Hold</option>
@@ -249,7 +266,7 @@
 
           <div class="form-group">
             <label for="project-priority">Priority</label>
-            <select name="project-priority" id="project-priority" required>
+            <select name="priority" id="project-priority" required>
               <option value="low">Low</option>
               <option value="medium">Medium</option>
               <option value="high">High</option>
@@ -258,12 +275,12 @@
 
           <div class="form-group">
             <label for="project-start">Start Date</label>
-            <input type="date" name="project-start" id="project-start">
+            <input type="date" name="startDate" id="project-start">
           </div>
 
           <div class="form-group">
             <label for="project-target-end">Target Completion Date</label>
-            <input type="date" name="project-target-end" id="project-target-end">
+            <input type="date" name="targetEndDate" id="project-target-end">
           </div>
 
           <div class="form-controls">

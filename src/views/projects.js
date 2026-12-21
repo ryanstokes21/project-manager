@@ -1,4 +1,6 @@
-const projects = [];
+import { saveProjects, loadProjects } from '../storage.js';
+
+const projects = loadProjects();
 
 export function initProjects(content) {
   const projectsTemplate = document.getElementById('projects');
@@ -6,7 +8,8 @@ export function initProjects(content) {
 
   content.replaceChildren(clone);
 
-  console.log(projects);
+  renderProjects();
+
   const addProjectsBtn = document.getElementById('add-project');
 
   addProjectsBtn.addEventListener('click', () => {
@@ -47,4 +50,27 @@ function createProject(form) {
   };
 
   projects.push(project);
+  saveProjects(projects);
+}
+
+function renderProjects() {
+  const projectsList = document.getElementById('projects-list');
+  const cardTemplate = document.getElementById('project-card');
+
+  if (projects.length === 0) return;
+
+  projectsList.replaceChildren();
+
+  projects.forEach((project) => {
+    const clone = cardTemplate.content.cloneNode(true);
+
+    clone.querySelector('.project-name').textContent = project.name;
+    clone.querySelector('.project-status').textContent = project.status;
+    clone.querySelector('.project-description').textContent =
+      project.description;
+    clone.querySelector('.project-type').textContent = project.type;
+    clone.querySelector('.project-priority').textContent = project.priority;
+
+    projectsList.appendChild(clone);
+  });
 }
