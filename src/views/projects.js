@@ -65,11 +65,15 @@ function renderProjects() {
     const clone = cardTemplate.content.cloneNode(true);
 
     clone.querySelector('.project-name').textContent = project.name;
-    clone.querySelector('.project-status').textContent = project.status;
+    const status = clone.querySelector('.project-status');
+    status.textContent = project.status;
+    status.dataset.status = project.status;
     clone.querySelector('.project-description').textContent =
       project.description;
     clone.querySelector('.project-type').textContent = project.type;
-    clone.querySelector('.project-priority').textContent = project.priority;
+    const priority = clone.querySelector('.project-priority');
+    priority.textContent = project.priority;
+    priority.dataset.priority = project.priority;
 
     projectsList.appendChild(clone);
   });
