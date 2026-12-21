@@ -152,6 +152,17 @@
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    border-color: var(--accent);
+  }
+
+  .view-project:hover {
+    background-color: var(--primary);
+    color: var(--primary-text);
+  }
+}
+
 .nav-icon {
   width: 2.3rem;
   fill: currentColor;
