@@ -150,18 +150,47 @@
 
       <template id="project-card">
         <article class="project-card">
-          <header class="project-card-header"> 
-            <h2 class="project-name"></h2>
-            <span class="project-status"></span>
-          </header>
+          <svg
+            class="project-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-1L9.6 4A2 2 0 0 0 8 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+            <path d="m10 10-3 3 3 3m4-6 3 3-3 3"/>
+          </svg>
 
-          <p class="project-description"></p>
+          <span class="project-status"></span>
+
+          <h2 class="project-name"></h2>
           <span class="project-type"></span>
-          <span class="project-priority"></span>
+          <p class="project-description"></p>
 
-          <footer class="project-card-footer">
-            <button type="button" class="view-project">View Project</button>
-          </footer>
+          <div class="priority-row">
+            <span>Priority</span>
+            <span class="project-priority"></span>
+          </div>
+
+          <button type="button" class="view-project">
+            View Project
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-7-7 7 7-7 7"/>
+            </svg>
+          </button>
         </article>
       </template>
 
@@ -218,38 +247,38 @@
               <option value="" disabled selected>Select project type</option>
 
               <optgroup label="Application Development">
-                <option value="website">Website</option>
-                <option value="web-app">Web Application</option>
-                <option value="mobile-app">Mobile Application</option>
-                <option value="desktop-app">Desktop Application</option>
+                <option value="Website">Website</option>
+                <option value="Web Application">Web Application</option>
+                <option value="Mobile Application">Mobile Application</option>
+                <option value="Desktop Application">Desktop Application</option>
               </optgroup>
 
               <optgroup label="Services & Developer Tools">
-                <option value="software-service">Software Service</option>
-                <option value="developer-tool">Developer Tool</option>
-                <option value="library-framework">Library / Framework</option>
-                <option value="automation">Automation</option>
-                <option value="plugin-extension">Plugin / Extension</option>
+                <option value="Software Service">Software Service</option>
+                <option value="Developer Tool">Developer Tool</option>
+                <option value="Library Framework">Library / Framework</option>
+                <option value="Automation">Automation</option>
+                <option value="Plugin Extension">Plugin / Extension</option>
               </optgroup>
 
               <optgroup label="Game Development">
-                <option value="game">Game</option>
-                <option value="game-mod">Game Mod</option>
+                <option value="Game">Game</option>
+                <option value="Game Mod">Game Mod</option>
               </optgroup>
 
               <optgroup label="AI & Data">
-                <option value="ai-ml">AI / Machine Learning</option>
-                <option value="data-engineering">Data Engineering</option>
+                <option value="AI ML">AI / Machine Learning</option>
+                <option value="Data Engineering">Data Engineering</option>
               </optgroup>
 
               <optgroup label="Systems & Infrastructure">
-                <option value="embedded-system">Embedded System</option>
-                <option value="system-software">System Software</option>
-                <option value="infrastructure">Infrastructure</option>
+                <option value="Embedded System">Embedded System</option>
+                <option value="System Software">System Software</option>
+                <option value="Infrastructure">Infrastructure</option>
               </optgroup>
 
               <optgroup label="Miscellaneous">
-                <option value="other">Other</option>
+                <option value="Other">Other</option>
               </optgroup>
             </select>
           </div>
@@ -257,19 +286,19 @@
           <div class="form-group">
             <label for="project-status">Status</label>
             <select name="status" id="project-status" required>
-              <option value="planning">Planning</option>
-              <option value="in-progress">In Progress</option>
-              <option value="on-hold">On Hold</option>
-              <option value="completed">Completed</option>
+              <option value="Planning">Planning</option>
+              <option value="In Progress">In Progress</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Completed">Completed</option>
             </select>
           </div>
 
           <div class="form-group">
             <label for="project-priority">Priority</label>
             <select name="priority" id="project-priority" required>
-              <option value="low">Low</option>
-              <option value="medium">Medium</option>
-              <option value="high">High</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
             </select>
           </div>
 
