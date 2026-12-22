@@ -1,0 +1,43 @@
+.form-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    'name name'
+    'description description'
+    'type type'
+    'status priority'
+    'start target';
+  grid-template-rows: auto 1fr auto auto auto;
+  gap: 20px;
+  margin: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name-input {
+  grid-area: name;
+}
+
+.description-input {
+  grid-area: description;
+}
+
+.type-input {
+  grid-area: type;
+}
+
+.priority-input {
+  grid-area: priority;
+}
+
+.start-input {
+  grid-area: start;
+}
+
+.target-input {
+  grid-area: target;
+}

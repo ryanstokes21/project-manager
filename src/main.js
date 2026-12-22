@@ -1,5 +1,6 @@
 import './css/style.css';
 import './css/responsive.css';
+import './css/forms.css';
 
 import { initDashboard } from './views/dashboard.js';
 import { initProjects } from './views/projects.js';
