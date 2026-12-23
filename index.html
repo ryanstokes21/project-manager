@@ -223,7 +223,6 @@
         </header>
       </template>
 
-      <!-- Form Templates -->
        <template id="project-form">
         <header class="form-header">
           <h1>Create Project</h1>
@@ -318,6 +317,28 @@
           </div>
         </form>
        </template>
+
+       <template id="project-detail">
+        <header class="project-detail-header">
+          <button type="button" id="back-to-projects">
+            Back to Projects
+          </button>
+
+          <h1 class="detail-project-name"></h1>
+          <p class="detail-project-type"></p>
+        </header>
+
+        <nav class="project-nav" aria-label="Project navigation">
+          <button type="button" data-tab="overview">Overview</button>
+          <button type="button" data-tab="planning">Planning</button>
+          <button type="button" data-tab="workflow">Workflow</button>
+          <button type="button" data-tab="tasks">Tasks</button>
+          <button type="button" data-tab="notes">Notes</button>
+          <button type="button" data-tab="resources">Resources</button>
+        </nav>
+
+        <div id="project-detail-content"></div>
+      </template>
     </div>
 
     <script type="module" src="/src/main.js"></script>

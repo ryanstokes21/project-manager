@@ -1,5 +1,7 @@
 import { saveProjects, loadProjects } from '../storage.js';
 
+import { initProjectDetail } from './projects/projectDetail.js';
+
 const projects = loadProjects();
 
 export function initProjects(content) {
@@ -8,7 +10,7 @@ export function initProjects(content) {
 
   content.replaceChildren(clone);
 
-  renderProjects();
+  renderProjects(content);
 
   const addProjectsBtn = document.getElementById('add-project');
 
@@ -53,7 +55,7 @@ function createProject(form) {
   saveProjects(projects);
 }
 
-function renderProjects() {
+function renderProjects(content) {
   const projectsList = document.getElementById('projects-list');
   const cardTemplate = document.getElementById('project-card');
 
@@ -74,6 +76,11 @@ function renderProjects() {
     const priority = clone.querySelector('.project-priority');
     priority.textContent = project.priority;
     priority.dataset.priority = project.priority;
+    const btn = clone.querySelector('.view-project');
+
+    btn.addEventListener('click', () => {
+      initProjectDetail(content, project);
+    });
 
     projectsList.appendChild(clone);
   });
