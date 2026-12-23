@@ -28,7 +28,7 @@ function renderProjectForm(content) {
   const cancelProjectBtn = document.getElementById('cancel-project');
   const form = document.getElementById('create-project-form');
 
-  cancelProjectBtn.addEventListener('click', (e) => {
+  cancelProjectBtn.addEventListener('click', () => {
     initProjects(content);
   });
 
