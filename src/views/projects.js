@@ -1,6 +1,6 @@
 import { saveProjects, loadProjects } from '../storage.js';
 
-import { initProjectDetail } from './projects/projectDetail.js';
+import { initProjectDetail } from './projectDetails/projectDetail.js';
 
 const projects = loadProjects();
 
