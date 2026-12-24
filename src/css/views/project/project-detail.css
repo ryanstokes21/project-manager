@@ -6,3 +6,15 @@
   display: flex;
   justify-content: space-between;
 }
+
+.detail-project-type {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.project-nav {
+  display: flex;
+
+  width: 100%;
+  justify-content: space-between;
+}

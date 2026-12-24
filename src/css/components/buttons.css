@@ -18,6 +18,8 @@
   justify-content: center;
   gap: 0.5rem;
 
+  border: none;
+
   background: none;
   color: var(--text-muted);
   padding: 0.75rem;
@@ -51,4 +53,13 @@
     height: 1rem;
     fill: none;
   }
+}
+
+.project-nav button {
+  background: none;
+  color: var(--text-primary);
+
+  font-size: 0.75rem;
+
+  padding: 0.75rem 0.5rem;
 }
