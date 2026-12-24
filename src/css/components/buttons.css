@@ -1,0 +1,13 @@
+.action-btn {
+  background-color: var(--primary);
+  columns: var(--text-primary);
+  border: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition:
+    background-color 0.3s ease-out,
+    transform 0.3s ease-out;
+
+  cursor: pointer;
+}

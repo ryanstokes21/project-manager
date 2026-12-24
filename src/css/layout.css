@@ -1,0 +1,24 @@
+#app {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  color: var(--text-primary);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 1rem 2rem 1rem;
+}
+
+@media (min-width: 768px) {
+  #app {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 0;
+  }
+
+  #app.is-collapsed {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+}

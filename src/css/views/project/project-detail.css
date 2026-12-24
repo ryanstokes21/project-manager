@@ -1,0 +1,17 @@
+#projects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    border-color: var(--accent);
+  }
+
+  .view-project:hover {
+    background-color: var(--primary);
+    color: var(--primary-text);
+  }
+}
