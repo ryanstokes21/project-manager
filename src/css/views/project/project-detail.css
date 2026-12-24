@@ -1,0 +1,8 @@
+.project-detail-header {
+  padding: 0 0.5rem;
+}
+
+.header-action {
+  display: flex;
+  justify-content: space-between;
+}
