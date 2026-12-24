@@ -1,9 +1,18 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+import { readFileSync, existsSync } from 'node:fs';
+
+const hasCerts =
+  existsSync('./certs/key.pem') && existsSync('./certs/cert.pem');
 
 // https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+  server: {
+    host: true,
+    https: hasCerts
+      ? {
+          key: readFileSync('./certs/key.pem'),
+          cert: readFileSync('./certs/cert.pem'),
+        }
+      : undefined,
   },
-})
+});
