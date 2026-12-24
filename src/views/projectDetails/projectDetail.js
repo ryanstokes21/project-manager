@@ -47,7 +47,7 @@ function renderTab(tab) {
     case 'workflow':
       initDetailWorkflow(projectDetailContent);
       break;
-    case 'task':
+    case 'tasks':
       initDetailTask(projectDetailContent);
       break;
     case 'notes':
