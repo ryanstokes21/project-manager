@@ -26,7 +26,7 @@ export function initProjectDetail(content, project) {
 
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
-      renderTab(button.dataset.tab);
+      renderTab(button.dataset.tab, project);
     });
   });
 

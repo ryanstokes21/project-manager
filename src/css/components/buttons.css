@@ -64,3 +64,10 @@
   padding: 0.75rem 0.5rem;
   border: none;
 }
+
+@media (min-width: 768px) {
+  .project-nav button {
+    font-size: 1rem;
+    cursor: pointer;
+  }
+}
