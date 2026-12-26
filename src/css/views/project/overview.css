@@ -17,3 +17,16 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  p {
+    color: var(--primary);
+    font-size: 1.2rem;
+  }
+}
+.overview-progress progress {
+  width: 100%;
+}
