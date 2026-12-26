@@ -12,6 +12,17 @@
   margin: 0 1rem 2rem 1rem;
 }
 
+#main-content {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+#project-detail-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 12px;
+}
+
 @media (min-width: 768px) {
   #app {
     grid-template-columns: 250px minmax(0, 1fr);
