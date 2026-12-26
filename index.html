@@ -363,9 +363,76 @@
       </template>
 
       <template id="detail-overview">
-        <div class="tab-header">
-          <h2>Overview</h2>
-        </div>
+
+        <section class="overview-info">
+          <dl class="overview-info-grid">
+
+            <article class="info-card">
+              <dt>Status</dt>
+              <dd id="detail-status"></dd>
+            </article>
+    
+            <article class="info-card">
+              <dt>Priority</dt>
+              <dd id="detail-priority"></dd>
+            </article>
+    
+            <article class="info-card">
+              <dt>Start Date</dt>
+              <dd id="detail-start-date"></dd>
+            </article>
+    
+            <article class="info-card">
+              <dt>Target Date</dt>
+              <dd id="detail-target-date"></dd>
+            </article>
+          </dl>
+        </section>
+
+        <section class="info-card overview-description">
+          <h2>description</h2>
+          <p id="detail-description"></p>
+        </section>
+
+        <section class="info-card overview-progress">
+          <h2>Development Progress</h2>
+
+          <progress id="detail-progress" value="0" max="100"></progress>
+          <p id="detail-progress-text">0%</p>
+
+          <p>Current Phase</p>
+          <p id="detail-phase">Not started</p>
+        </section>
+
+        <section class="overview-task-stats">
+          <article class="info-card">
+            <p>Tasks</p>
+            <p id="detail-task">0</p>
+          </article>
+
+          <article class="info-card">
+            <p>Done</p>
+            <p id="task-done">0</p>
+          </article>
+
+          <article class="info-card">
+            <p>Remaining</p>
+            <p id="task-remaining">0</p>
+          </article>
+        </section>
+
+        <section class="info-card overview-upcoming">
+          <h2>Upcoming Tasks</h2>
+          <div id="upcoming-tasks">
+            <p>No upcoming tasks.</p>
+          </div>
+        </section>
+
+        <footer class="overview-footer">
+          <p id="detail-updated"></p>
+          <button id="delete-project">Delete Project</button>
+        </footer>
+
       </template>
 
       <template id="detail-planning">

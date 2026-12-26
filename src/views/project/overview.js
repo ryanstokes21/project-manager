@@ -1,4 +1,4 @@
-export function initDetailOverview(content) {
+export function initDetailOverview(content, project) {
   const overviewTemplate = document.getElementById('detail-overview');
 
   const clone = overviewTemplate.content.cloneNode(true);

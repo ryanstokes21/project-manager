@@ -30,31 +30,31 @@ export function initProjectDetail(content, project) {
     });
   });
 
-  renderTab('overview');
+  renderTab('overview', project);
 }
 
-function renderTab(tab) {
+function renderTab(tab, project) {
   const projectDetailContent = document.getElementById(
     'project-detail-content',
   );
   switch (tab) {
     case 'overview':
-      initDetailOverview(projectDetailContent);
+      initDetailOverview(projectDetailContent, project);
       break;
     case 'planning':
-      initDetailPlanning(projectDetailContent);
+      initDetailPlanning(projectDetailContent, project);
       break;
     case 'workflow':
-      initDetailWorkflow(projectDetailContent);
+      initDetailWorkflow(projectDetailContent, project);
       break;
     case 'tasks':
-      initDetailTask(projectDetailContent);
+      initDetailTask(projectDetailContent, project);
       break;
     case 'notes':
-      initDetailNotes(projectDetailContent);
+      initDetailNotes(projectDetailContent, project);
       break;
     case 'resources':
-      initDetailResources(projectDetailContent);
+      initDetailResources(projectDetailContent, project);
       break;
     default:
       return;
