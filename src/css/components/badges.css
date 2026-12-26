@@ -29,3 +29,31 @@
   background-color: var(--bg-tertiary);
   color: var(--text-muted);
 }
+
+#detail-priority[data-priority='High'] {
+  color: var(--danger);
+}
+
+#detail-priority[data-priority='Medium'] {
+  color: var(--warning);
+}
+
+#detail-priority[data-priority='Low'] {
+  color: var(--success);
+}
+
+#detail-status[data-status='Planning'] {
+  color: var(--warning);
+}
+
+#detail-status[data-status='In Progress'] {
+  color: var(--primary);
+}
+
+#detail-status[data-status='Completed'] {
+  color: var(--success);
+}
+
+#detail-status[data-status='On Hold'] {
+  color: var(--text-muted);
+}
