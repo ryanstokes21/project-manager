@@ -1,4 +1,4 @@
-import './css/style.css';
+import '../css/style.css';
 
 import { initDashboard } from './views/dashboard.js';
 import { initProjects } from './views/projects.js';

@@ -10,6 +10,8 @@ export function initProjects(content) {
 
   content.replaceChildren(clone);
 
+  console.log(projects);
+
   renderProjects(content);
 
   const addProjectsBtn = document.getElementById('add-project');
