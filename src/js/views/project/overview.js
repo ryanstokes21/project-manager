@@ -6,6 +6,7 @@ export function initDetailOverview(content, project) {
   const clone = overviewTemplate.content.cloneNode(true);
 
   renderOverviewContent(clone, project);
+
   content.replaceChildren(clone);
 }
 
@@ -13,16 +14,21 @@ function renderOverviewContent(clone, project) {
   const status = clone.querySelector('#detail-status');
   status.textContent = project.status;
   status.dataset.status = project.status;
+
   const priority = clone.querySelector('#detail-priority');
   priority.textContent = project.priority;
   priority.dataset.priority = project.priority;
+
   clone.querySelector('#detail-start-date').textContent = formatDate(
     project.startDate,
   );
+
   clone.querySelector('#detail-target-date').textContent = formatDate(
     project.targetEndDate,
   );
+
   clone.querySelector('#detail-description').textContent = project.description;
+
   clone.querySelector('#detail-updated').textContent = formatDateTime(
     project.updatedAt,
   );

@@ -126,7 +126,7 @@
         </header>
 
         <section id="projects-list" aria-label="Project list">
-           <div class="empty-state">
+           <section class="empty-state">
             <svg
               class="empty-state-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -144,7 +144,7 @@
 
             <h2>No projects yet</h2>
             <p>Create your first project to get started.</p>
-          </div>
+          </section>
         </section>
       </template>
 
@@ -438,9 +438,201 @@
       </template>
 
       <template id="detail-planning">
-        <div class="tab-header">
-          <h2>Planning</h2>
-        </div>
+        <header class="tab-header">
+          <div class="project-plan-name">
+            <h2 id="project-plan">Project Plan</h2>
+            <p>Define what you're building</p>
+          </div>
+
+          <div class="plan-progress">
+            <div class="plan-progress-header">
+              <p>Planning completeness</p>
+              <p id="plan-progress-text">0%</p>
+            </div>
+
+            <progress
+              id="plan-progress"
+              value="0"
+              max="100"
+              aria-label="Planning completeness"
+            ></progress>
+          </div>
+        </header>
+
+        <section class="planning-section">
+          <header class="planning-header">
+            <h3>Project Definition</h3>
+            <button type="button" id="edit-definition">Edit</button>
+          </header>
+
+          <div id="definition-content">
+            <dl class="definition-info">
+              <div class="planning-field">
+                <dt id="purpose-label">Purpose</dt>
+                <dd data-field="purpose">Not defined yet.</dd>
+              </div>
+
+              <div class="planning-field">
+                <dt id="problem-label">Problem Statement</dt>
+                <dd data-field="problem">Not defined yet.</dd>
+              </div>
+
+              <div class="planning-field">
+                <dt id="audience-label">Target Audience</dt>
+                <dd data-field="audience">Not defined yet.</dd>
+              </div>
+
+              <div class="planning-field">
+                <dt id="goals-label">Project Goals</dt>
+                <dd data-field="goals">Not defined yet.</dd>
+              </div>
+
+              <div class="planning-field">
+                <dt id="success-label">Success Criteria</dt>
+                <dd data-field="successCriteria">Not defined yet.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="planning-section scope">
+          <header class="planning-header">
+            <h3>Project Scope</h3>
+            <button type="button" id="edit-scope">Edit</button>
+          </header>
+
+          <div id="scope-content" class="scope-grid">
+            <div class="scope-card">
+              <h4>In Scope</h4>
+              <ul id="in-scope-list">
+                <li class="placeholder">Nothing defined yet.</li>
+              </ul>
+            </div>
+
+            <div class="scope-card">
+              <h4>Out of Scope</h4>
+              <ul id="out-scope-list">
+                <li class="placeholder">Nothing defined yet.</li>
+              </ul>
+            </div>
+
+            <div class="scope-card">
+              <h4>Future Scope</h4>
+              <ul id="future-scope-list">
+                <li class="placeholder">Nothing defined yet.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="planning-section requirements">
+          <header class="planning-header">
+            <h3>Requirements</h3>
+            <button type="button" id="add-requirements">+ Add</button>
+          </header>
+
+          <div id="requirements-content">
+            <div class="empty-state">
+              <h4>No requirements defined</h4>
+              <p>Define what your software must accomplish.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="planning-section">
+          <header class="planning-header">
+            <h3>Features &amp; MVP</h3>
+            <button type="button" id="add-mvp">+ Add</button>
+          </header>
+
+          <div id="mvp-content" class="features-grid">
+            <div class="feature-group">
+              <h4>MVP</h4>
+              <ul id="mvp-features">
+                <li class="placeholder">No features added.</li>
+              </ul>
+            </div>
+
+            <div class="feature-group">
+              <h4>Planned Features</h4>
+              <ul id="planned-features">
+                <li class="placeholder">No features added.</li>
+              </ul>
+            </div>
+
+            <div class="feature-group">
+              <h4>Future Features</h4>
+              <ul id="future-features">
+                <li class="placeholder">No features added.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="planning-section">
+          <header class="planning-header">
+            <h3>Technical Planning</h3>
+            <button type="button" id="edit-tech">Edit</button>
+          </header>
+
+          <div id="tech-content">
+            <div class="technical-group">
+              <h4>Project Components</h4>
+
+              <div id="project-components">
+                <p class="placeholder">No components selected.</p>
+              </div>
+            </div>
+
+            <div class="technical-group">
+              <h4>Technology Stack</h4>
+
+              <div id="technology-stack">
+                <p class="placeholder">No technologies added.</p>
+              </div>
+            </div>
+
+            <dl class="technical-info">
+              <div class="planning-field">
+                <dt id="architecture-label">Architecture</dt>
+                <dd data-field="architecture">Not defined yet.</dd>
+              </div>
+
+              <div class="planning-field">
+                <dt id="deployment-label">Deployment Strategy</dt>
+                <dd data-field="deploymentStrategy">Not defined yet.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="planning-section">
+          <header class="planning-header">
+            <h3>Constraints &amp; Risks</h3>
+            <button type="button" id="add-constraints">+ Add</button>
+          </header>
+
+          <div id="constraints-content">
+            <div class="empty-state">
+              <h4>No constraints or risks identified</h4>
+              <p>Identify potential obstacles before development.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="planning-section">
+          <header class="planning-header">
+            <h3>Planning Review</h3>
+          </header>
+
+          <div class="review-card">
+            <p>Review your project plan before moving into development.</p>
+
+            <button type="button" id="planning-complete">
+              Mark Planning Complete
+            </button>
+          </div>
+        </section>
       </template>
 
       <template id="detail-workflow">

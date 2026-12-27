@@ -69,15 +69,20 @@ function renderProjects(content) {
     const clone = cardTemplate.content.cloneNode(true);
 
     clone.querySelector('.project-name').textContent = project.name;
+
     const status = clone.querySelector('.project-status');
     status.textContent = project.status;
     status.dataset.status = project.status;
+
     clone.querySelector('.project-description').textContent =
       project.description;
+
     clone.querySelector('.project-type').textContent = project.type;
+
     const priority = clone.querySelector('.project-priority');
     priority.textContent = project.priority;
     priority.dataset.priority = project.priority;
+
     const btn = clone.querySelector('.view-project');
 
     btn.addEventListener('click', () => {
