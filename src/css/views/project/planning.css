@@ -1,0 +1,147 @@
+.plan-progress-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tab-header {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.plan-progress {
+  progress {
+    width: 100%;
+  }
+}
+
+.planning-section {
+  padding: 0.75rem 0;
+  border-bottom: 2px solid var(--border);
+}
+
+.planning-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.planning-field {
+  padding: 0.5rem 0;
+
+  dt {
+    color: var(--text-secondary);
+  }
+
+  dd {
+    color: var(--text-muted);
+  }
+}
+
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    'in out'
+    'future future';
+
+  gap: 20px;
+}
+
+.in {
+  h4 {
+    color: var(--success);
+  }
+  grid-area: in;
+}
+
+.out {
+  h4 {
+    color: var(--danger);
+  }
+  grid-area: out;
+}
+
+.future {
+  h4 {
+    color: var(--primary);
+  }
+  grid-area: future;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.feature-group {
+  background-color: var(--bg-secondary);
+  padding: 0.5rem;
+
+  border-radius: 12px;
+}
+
+#tech-content {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.technical-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}
+
+#project-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#technology-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  gap: 0.75rem;
+}
+
+.technical-info {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+
+  dt {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  dd {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}
+
+#tech-content .placeholder {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

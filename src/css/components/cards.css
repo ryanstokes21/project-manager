@@ -123,3 +123,40 @@
     color: var(--primary-text);
   }
 }
+
+.scope-card {
+  background-color: var(--bg-secondary);
+  padding: 0.8rem 0.45rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+}
+
+.technology-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--bg-secondary);
+  text-align: center;
+
+  .technology-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--accent);
+  }
+
+  .technology-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .technology-role {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+}
