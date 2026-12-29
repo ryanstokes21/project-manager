@@ -1,5 +1,6 @@
 import { saveProjects } from '../../storage';
 import { projects } from '../projects';
+import { formatDateTime } from '../../utils/date';
 
 export function initDetailNotes(content, project) {
   const notesTemplate = document.getElementById('detail-notes');
@@ -54,6 +55,23 @@ function createNote(form, project) {
 
   saveProjects(projects);
 }
+
 function renderNotes(project) {
-  console.log(project.notes);
+  const noteContent = document.getElementById('note-content');
+  const noteCardTemplate = document.getElementById('note-card');
+
+  if (project.notes.length === 0) return;
+
+  project.notes.forEach((note) => {
+    const clone = noteCardTemplate.content.cloneNode(true);
+
+    clone.querySelector('.note-name').textContent = note.noteName;
+    clone.querySelector('.note-category').textContent = note.noteCategory;
+    clone.querySelector('.note-text').textContent = note.noteContent;
+    clone.querySelector('.note-timestamp').textContent = formatDateTime(
+      project.updatedAt,
+    );
+
+    noteContent.appendChild(clone);
+  });
 }

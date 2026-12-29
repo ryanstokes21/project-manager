@@ -2,8 +2,9 @@ import { saveProjects, loadProjects } from '../storage.js';
 
 import { initProjectDetail } from './project/project-detail.js';
 
+export const projects = loadProjects();
+
 export function initProjects(content) {
-  const projects = loadProjects();
   const projectsTemplate = document.getElementById('projects');
   const clone = projectsTemplate.content.cloneNode(true);
 
