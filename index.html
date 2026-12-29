@@ -196,14 +196,14 @@
 
       <template id="project-form">
         <header class="form-header">
-          <h1>Create Project</h1>
-          <p>Enter the basic information about your new project.</p>
+          <h1 id="form-name">Create Project</h1>
+          <p id="form-description">Enter the basic information about your new project.</p>
         </header>
 
         <form id="create-project-form" class="form-container">
           <div class="form-group name-input">
             <label for="project-name">Project Name</label>
-            <input type="text" name="name" id="project-name" required>
+            <input type="text" name="name" id="project-name" class="" required>
           </div>
 
           <div class="form-group description-input">
@@ -672,7 +672,6 @@
               name="taskDescription"
               id="task-description"
               rows="4"
-              required
             ></textarea>
           </div>
 

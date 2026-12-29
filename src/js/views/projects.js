@@ -2,7 +2,7 @@ import { saveProjects, loadProjects } from '../storage.js';
 
 import { initProjectDetail } from './project/project-detail.js';
 
-const projects = loadProjects();
+export const projects = loadProjects();
 
 export function initProjects(content) {
   const projectsTemplate = document.getElementById('projects');
@@ -49,6 +49,13 @@ function createProject(form) {
   const project = {
     id: crypto.randomUUID(),
     ...Object.fromEntries(formData),
+
+    notes: [],
+    resources: [],
+    tasks: [],
+    planning: {},
+    phases: [],
+
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
