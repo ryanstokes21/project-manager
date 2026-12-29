@@ -338,25 +338,25 @@
         <section class="overview-info">
           <dl class="overview-info-grid">
 
-            <article class="info-card">
+            <div class="info-card">
               <dt>Status</dt>
               <dd id="detail-status"></dd>
-            </article>
+            </div>
     
-            <article class="info-card">
+            <div class="info-card">
               <dt>Priority</dt>
               <dd id="detail-priority"></dd>
-            </article>
+            </div>
     
-            <article class="info-card">
+            <div class="info-card">
               <dt>Start Date</dt>
               <dd id="detail-start-date"></dd>
-            </article>
+            </div>
     
-            <article class="info-card">
+            <div class="info-card">
               <dt>Target Date</dt>
               <dd id="detail-target-date"></dd>
-            </article>
+            </div>
           </dl>
         </section>
 
@@ -371,7 +371,11 @@
             <p id="detail-progress-text">0%</p>
           </div>
 
-          <progress id="detail-progress" value="0" max="100"></progress>
+          <progress 
+          id="detail-progress" 
+          value="0" max="100" 
+          aria-label="Development progress">
+          </progress>
 
           <p>Current Phase</p>
           <p id="detail-phase">Not started</p>
@@ -687,10 +691,11 @@
               name="noteDescription"
               id="note-description"
               rows="4"
+              required
             ></textarea>
           </div>
 
-          <div class="form-actions">
+          <div class="form-controls">
             <button type="button" id="cancel-note">Cancel</button>
             <button type="submit" id="save-note">Save Note</button>
           </div>
@@ -776,7 +781,7 @@
             ></textarea>
           </div>
 
-          <div class="form-actions">
+          <div class="form-controls">
             <button type="button" id="cancel-resource">Cancel</button>
             <button type="submit" id="save-resource">Save Resource</button>
           </div>
