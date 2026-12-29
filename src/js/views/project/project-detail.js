@@ -89,7 +89,7 @@ function editForm(content, project) {
   const form = document.getElementById('create-project-form');
 
   cancelProjectBtn.addEventListener('click', () => {
-    initProjects(content);
+    initProjectDetail(content, project);
   });
 
   form.addEventListener('submit', (e) => {
@@ -97,7 +97,7 @@ function editForm(content, project) {
 
     saveProject(project, form);
 
-    initProjects(content);
+    initProjectDetail(content, project);
   });
 }
 

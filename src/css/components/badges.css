@@ -25,7 +25,7 @@
   color: var(--success);
 }
 
-.project-status[data-status='On Hold'] {
+.project-status[data-status='Pending'] {
   background-color: var(--bg-tertiary);
   color: var(--text-muted);
 }
@@ -54,6 +54,6 @@
   color: var(--success);
 }
 
-#detail-status[data-status='On Hold'] {
+#detail-status[data-status='Pending'] {
   color: var(--text-muted);
 }
