@@ -258,7 +258,7 @@
             <select name="status" id="project-status" required>
               <option value="Planning">Planning</option>
               <option value="In Progress">In Progress</option>
-              <option value="On Hold">On Hold</option>
+              <option value="Pending">Pending</option>
               <option value="Completed">Completed</option>
             </select>
           </div>
@@ -621,6 +621,101 @@
           <h2>Task</h2>
           <button type="button" class="action-btn" id="add-project-task">+ Add</button>
         </header>
+
+        <div id="project-task-content"></div>
+      </template>
+
+      <template id="task-card">
+        <article class="task-card">
+          <header class="task-card-header">
+            <div class="task-heading">
+              <input type="checkbox" class="task-checkbox"
+                aria-label="Mark task complete" />
+              <h3 class="task-name"></h3>
+            </div>
+
+            <div class="task-actions">
+              <button type="button" class="edit-task">Edit</button>
+              <button type="button" class="delete-task">Delete</button>
+            </div>
+          </header>
+
+          <p class="task-description"></p>
+
+          <div class="task-badges">
+            <span class="task-status"></span>
+            <span class="task-phase"></span>
+          </div>
+
+          <footer class="task-card-footer">
+            <span class="task-priority"></span>
+            <time class="task-due-date"></time>
+          </footer>
+        </article>
+      </template>
+
+      <template id="task-form-template">
+        <form id="task-form" class="form-container">
+          <div class="form-group">
+            <label for="task-name">Task Name</label>
+            <input
+              type="text"
+              name="taskName"
+              id="task-name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="task-description">Task Description</label>
+            <textarea
+              name="taskDescription"
+              id="task-description"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="task-status">Status</label>
+            <select name="taskStatus" id="task-status" required>
+              <option value="" disabled selected>Select a Status</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-phase">Development Phase</label>
+            <select name="phaseId" id="task-phase">
+              <option value="">Unassigned</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select name="taskPriority" id="task-priority" required>
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-due-date">Due Date</label>
+            <input
+              type="date"
+              name="taskDueDate"
+              id="task-due-date"
+            />
+          </div>
+
+          <div class="form-controls">
+            <button type="button" id="cancel-note">Cancel</button>
+            <button type="submit" id="save-note">Save Note</button>
+          </div>
+        </form>
       </template>
 
       <template id="detail-notes">
@@ -686,10 +781,10 @@
           </div>
 
           <div class="form-group">
-            <label for="note-description">Note Content</label>
+            <label for="note-content">Note Content</label>
             <textarea
-              name="noteDescription"
-              id="note-description"
+              name="noteContent"
+              id="note-content"
               rows="4"
               required
             ></textarea>
