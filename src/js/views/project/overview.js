@@ -1,4 +1,5 @@
 import { formatDate, formatDateTime } from '../../utils/date.js';
+import { projects } from '../projects.js';
 
 export function initDetailOverview(content, project) {
   const overviewTemplate = document.getElementById('detail-overview');
@@ -32,4 +33,14 @@ function renderOverviewContent(clone, project) {
   clone.querySelector('#detail-updated').textContent = formatDateTime(
     project.updatedAt,
   );
+}
+
+function deleteProject(projectId) {
+  const index = projects.findIndex((project) => project.id === projectId);
+
+  if (index === -1) return;
+
+  projects.splice(index, 1);
+
+  saveProjects(projects);
 }
