@@ -95,13 +95,13 @@ function editForm(content, project) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    saveProject(project, form);
+    editProject(project, form);
 
     initProjectDetail(content, project);
   });
 }
 
-function saveProject(project, form) {
+function editProject(project, form) {
   const formData = new FormData(form);
 
   Object.assign(project, Object.fromEntries(formData));

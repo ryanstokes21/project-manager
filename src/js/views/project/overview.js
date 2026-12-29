@@ -10,7 +10,9 @@ export function initDetailOverview(content, project) {
   renderOverviewContent(clone, project, content);
 
   content.replaceChildren(clone);
+
   const deleteProjectBtn = document.getElementById('delete-project');
+
   deleteProjectBtn.addEventListener('click', () => {
     deleteProject(project.id);
     initProjects(content);

@@ -9,7 +9,7 @@ export function initDetailNotes(content, project) {
 
   content.replaceChildren(clone);
 
-  renderNotes(project);
+  renderNotes(content, project);
 
   const addNote = document.getElementById('add-note');
 
@@ -56,7 +56,7 @@ function createNote(form, project) {
   saveProjects(projects);
 }
 
-function renderNotes(project) {
+function renderNotes(content, project) {
   const noteContent = document.getElementById('note-content');
   const noteCardTemplate = document.getElementById('note-card');
 
@@ -69,9 +69,49 @@ function renderNotes(project) {
     clone.querySelector('.note-category').textContent = note.noteCategory;
     clone.querySelector('.note-text').textContent = note.noteContent;
     clone.querySelector('.note-timestamp').textContent = formatDateTime(
-      project.updatedAt,
+      note.updatedAt,
     );
+
+    clone.querySelector('.edit-note').addEventListener('click', () => {
+      editNoteForm(content, project, note);
+    });
 
     noteContent.appendChild(clone);
   });
+}
+
+function editNoteForm(content, project, note) {
+  const editNoteTemplate = document.getElementById('note-form-template');
+  const clone = editNoteTemplate.content.cloneNode(true);
+
+  clone.querySelector('#note-name').value = note.noteName;
+  clone.querySelector('#note-category').value = note.noteCategory;
+  clone.querySelector('#note-content').value = note.noteContent;
+
+  content.replaceChildren(clone);
+
+  const form = document.getElementById('note-form');
+  const cancelNote = document.getElementById('cancel-note');
+  cancelNote.addEventListener('click', () => {
+    initDetailNotes(content, project);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    editNote(note, project, form);
+
+    initDetailNotes(content, project);
+  });
+}
+
+function editNote(note, project, form) {
+  const formData = new FormData(form);
+
+  Object.assign(note, Object.fromEntries(formData));
+
+  note.updatedAt = new Date().toISOString();
+  project.updatedAt = note.updatedAt;
+
+  saveProjects(projects);
 }
