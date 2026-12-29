@@ -76,6 +76,11 @@ function renderNotes(content, project) {
       editNoteForm(content, project, note);
     });
 
+    clone.querySelector('.delete-note').addEventListener('click', () => {
+      deleteNote(project, note.id);
+      initDetailNotes(content, project);
+    });
+
     noteContent.appendChild(clone);
   });
 }
@@ -113,5 +118,14 @@ function editNote(note, project, form) {
   note.updatedAt = new Date().toISOString();
   project.updatedAt = note.updatedAt;
 
+  saveProjects(projects);
+}
+
+function deleteNote(project, noteId) {
+  const index = project.notes.findIndex((note) => note.id === noteId);
+
+  if (index === -1) return;
+
+  project.notes.splice(index, 1);
   saveProjects(projects);
 }
