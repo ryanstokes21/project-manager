@@ -649,6 +649,54 @@
         </article>
       </template>
 
+      <template id="note-form-template">
+        <form id="note-form" class="form-container">
+          <div class="form-group">
+            <label for="note-name">Note Name</label>
+            <input
+              type="text"
+              name="noteName"
+              id="note-name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="note-category">Category</label>
+
+            <select name="noteCategory" id="note-category" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="General">General</option>
+              <option value="Planning">Planning</option>
+              <option value="Design">Design</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Development">Development</option>
+              <option value="Debugging">Debugging</option>
+              <option value="Testing">Testing</option>
+              <option value="Deployment">Deployment</option>
+              <option value="Research">Research</option>
+              <option value="Ideas">Ideas</option>
+              <option value="Learning">Learning</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="note-description">Note Content</label>
+            <textarea
+              name="noteDescription"
+              id="note-description"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancel-note">Cancel</button>
+            <button type="submit" id="save-note">Save Note</button>
+          </div>
+        </form>
+      </template>
+
       <template id="detail-resources">
         <header class="resource-header">
           <h2>Resources</h2>
