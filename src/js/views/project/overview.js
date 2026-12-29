@@ -1,14 +1,20 @@
+import { saveProjects } from '../../storage.js';
 import { formatDate, formatDateTime } from '../../utils/date.js';
-import { projects } from '../projects.js';
+import { initProjects, projects } from '../projects.js';
 
 export function initDetailOverview(content, project) {
   const overviewTemplate = document.getElementById('detail-overview');
 
   const clone = overviewTemplate.content.cloneNode(true);
 
-  renderOverviewContent(clone, project);
+  renderOverviewContent(clone, project, content);
 
   content.replaceChildren(clone);
+  const deleteProjectBtn = document.getElementById('delete-project');
+  deleteProjectBtn.addEventListener('click', () => {
+    deleteProject(project.id);
+    initProjects(content);
+  });
 }
 
 function renderOverviewContent(clone, project) {
