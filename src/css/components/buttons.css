@@ -2,6 +2,7 @@
   background-color: var(--primary);
   columns: var(--text-primary);
   border: none;
+  border-radius: 25px;
   padding: 0.5rem 0.75rem;
   font-size: 1.1rem;
   font-weight: bold;

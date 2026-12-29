@@ -194,36 +194,7 @@
         </article>
       </template>
 
-      <template id="ideas">
-        <header class="page-header">
-          <h1>Ideas</h1>
-          <button type="button" id="add-idea">
-            Add Idea
-          </button>
-        </header>
-
-        <section id="ideas-list" aria-label="Idea list">
-          <p class="empty-state">
-            You haven't added any ideas yet.
-          </p>
-        </section>
-      </template>
-
-      <template id="task">
-        <header class="page-header">
-          <h1>Tasks</h1>
-        </header>
-
-        <section id="task-list" aria-label="Task list"></section>
-      </template>
-
-      <template id="settings">
-        <header class="page-header">
-          <h1>Settings</h1>
-        </header>
-      </template>
-
-       <template id="project-form">
+      <template id="project-form">
         <header class="form-header">
           <h1>Create Project</h1>
           <p>Enter the basic information about your new project.</p>
@@ -316,9 +287,9 @@
             <button type="submit" id="create-project">Create Project</button>
           </div>
         </form>
-       </template>
+      </template>
 
-       <template id="project-detail">
+      <template id="project-detail">
         <header class="project-detail-header">
           <div class="header-action">
             <button id="back-to-projects">
@@ -462,7 +433,7 @@
         <section class="planning-section">
           <header class="planning-header">
             <h3>Project Definition</h3>
-            <button type="button" id="edit-definition">Edit</button>
+            <button type="button" id="edit-definition" class="action-btn">Edit</button>
           </header>
 
           <div id="definition-content">
@@ -498,7 +469,7 @@
         <section class="planning-section scope">
           <header class="planning-header">
             <h3>Project Scope</h3>
-            <button type="button" id="edit-scope">Edit</button>
+            <button type="button" id="edit-scope" class="action-btn">Edit</button>
           </header>
 
           <div id="scope-content" class="scope-grid">
@@ -528,7 +499,7 @@
         <section class="planning-section requirements">
           <header class="planning-header">
             <h3>Requirements</h3>
-            <button type="button" id="add-requirements">+ Add</button>
+            <button type="button" id="add-requirements" class="action-btn">+ Add</button>
           </header>
 
           <div id="requirements-content">
@@ -542,7 +513,7 @@
         <section class="planning-section">
           <header class="planning-header">
             <h3>Features &amp; MVP</h3>
-            <button type="button" id="add-mvp">+ Add</button>
+            <button type="button" id="add-mvp" class="action-btn">+ Add</button>
           </header>
 
           <div id="mvp-content" class="features-grid">
@@ -572,7 +543,7 @@
         <section class="planning-section">
           <header class="planning-header">
             <h3>Technical Planning</h3>
-            <button type="button" id="edit-tech">Edit</button>
+            <button type="button" id="edit-tech" class="action-btn">Edit</button>
           </header>
 
           <div id="tech-content">
@@ -609,7 +580,7 @@
         <section class="planning-section">
           <header class="planning-header">
             <h3>Constraints &amp; Risks</h3>
-            <button type="button" id="add-constraints">+ Add</button>
+            <button type="button" id="add-constraints" class="action-btn">+ Add</button>
           </header>
 
           <div id="constraints-content">
@@ -642,15 +613,16 @@
       </template>
 
       <template id="detail-task">
-        <div class="tab-header">
+        <header class="tab-header">
           <h2>Task</h2>
-        </div>
+          <button type="button" class="action-btn" id="add-project-task">+ Add</button>
+        </header>
       </template>
 
       <template id="detail-notes">
         <header class="note-header">
           <h2>Notes</h2>
-          <button type="button" id="add-note">+ Add Note</button>
+          <button type="button" class="action-btn" id="add-note">+ Add Note</button>
         </header>
 
         <div id="note-content"></div>
@@ -672,15 +644,70 @@
           <p class="note-text"></p>
 
           <footer class="note-footer">
-            <time class="note-updated"></time>
+            <time class="note-timestamp"></time>
           </footer>
         </article>
       </template>
 
       <template id="detail-resources">
-        <div class="tab-header">
+        <header class="resource-header">
           <h2>Resources</h2>
-        </div>
+          <button type="button" class="action-btn" id="add-resource">+ Add</button>
+        </header>
+
+        <div id="resource-content"></div>
+      </template>
+
+      <template id="resource-card">
+        <article class="resource-card">
+          <header class="resource-card-header">
+            <h3 class="resource-name"></h3>
+
+            <div class="resource-action">
+              <button type="button" class="edit-resource">Edit</button>
+              <button type="button" class="delete-resource">Delete</button>
+            </div>
+          </header>
+
+          <a class="resource-link" target="_blank" rel="noopener noreferrer"></a>
+          <span class="resource-category"></span>
+
+          <p class="resource-text"></p>
+
+          <footer class="resource-footer">
+            <time class="resource-timestamp"></time>
+          </footer>
+        </article>
+      </template>
+
+      <template id="ideas">
+        <header class="page-header">
+          <h1>Ideas</h1>
+          <button type="button" id="add-idea" class="action-btn">
+            + Add
+          </button>
+        </header>
+
+        <section id="ideas-list" aria-label="Idea list">
+          <p class="empty-state">
+            You haven't added any ideas yet.
+          </p>
+        </section>
+      </template>
+
+      <template id="task">
+        <header class="page-header">
+          <h1>Tasks</h1>
+          <button type="button" id="add-task" class="action-btn">+ Add</button>
+        </header>
+
+        <section id="task-list" aria-label="Task list"></section>
+      </template>
+
+      <template id="settings">
+        <header class="page-header">
+          <h1>Settings</h1>
+        </header>
       </template>
     </div>
 
