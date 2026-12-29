@@ -680,6 +680,61 @@
         </article>
       </template>
 
+      <template id="resource-form-template">
+        <form id="resource-form" class="form-container">
+          <div class="form-group">
+            <label for="resource-name">Resource Name</label>
+            <input
+              type="text"
+              name="resourceName"
+              id="resource-name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="link">Resource Link</label>
+            <input
+              type="url"
+              name="resourceLink"
+              id="link"
+              placeholder="https://example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="resource-category">Category</label>
+            <select name="resourceCategory" id="resource-category" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="Repository">Repository</option>
+              <option value="Documentation">Documentation</option>
+              <option value="Tutorial">Tutorial</option>
+              <option value="Design">Design</option>
+              <option value="Development Tool">Development Tool</option>
+              <option value="API">API</option>
+              <option value="Research">Research</option>
+              <option value="Deployment">Deployment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="resource-description">Resource Description</label>
+            <textarea
+              name="resourceDescription"
+              id="resource-description"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancel-resource">Cancel</button>
+            <button type="submit" id="save-resource">Save Resource</button>
+          </div>
+        </form>
+      </template>
+
       <template id="ideas">
         <header class="page-header">
           <h1>Ideas</h1>
