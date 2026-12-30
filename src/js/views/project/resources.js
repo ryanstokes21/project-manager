@@ -82,6 +82,11 @@ function renderResources(content, project) {
       editResourceForm(content, project, resource);
     });
 
+    clone.querySelector('.delete-resource').addEventListener('click', () => {
+      deleteResource(project, resource.id);
+      initDetailResources(content, project);
+    });
+
     resourceContent.appendChild(clone);
   });
 }
@@ -132,5 +137,16 @@ function editResource(form, project, resource) {
   resource.updatedAt = new Date().toISOString();
   project.updatedAt = resource.updatedAt;
 
+  saveProjects(projects);
+}
+
+function deleteResource(project, resourceId) {
+  const index = project.resources.findIndex(
+    (resource) => resource.id === resourceId,
+  );
+
+  if (index === -1) return;
+
+  project.resources.splice(index, 1);
   saveProjects(projects);
 }
