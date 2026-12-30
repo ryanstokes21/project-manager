@@ -1,4 +1,5 @@
 import { saveProjects } from '../../storage';
+import { formatDateTime } from '../../utils/date';
 import { projects } from '../projects';
 
 export function initDetailResources(content, project) {
@@ -7,6 +8,8 @@ export function initDetailResources(content, project) {
   const clone = resourcesTemplate.content.cloneNode(true);
 
   content.replaceChildren(clone);
+
+  renderResources(content, project);
 
   const addResource = document.getElementById('add-resource');
   addResource.addEventListener('click', () => {
@@ -52,4 +55,38 @@ function createResource(form, project) {
   project.updatedAt = new Date().toISOString();
 
   saveProjects(projects);
+}
+
+function renderResources(content, project) {
+  const resourceContent = document.getElementById('resource-content');
+  const resourceCardTemplate = document.getElementById('resource-card');
+
+  if (project.resources.length === 0) return;
+
+  project.resources.forEach((resource) => {
+    const clone = resourceCardTemplate.content.cloneNode(true);
+
+    clone.querySelector('.resource-name').textContent = resource.resourceName;
+    const url = clone.querySelector('.resource-link');
+    url.href = resource.resourceLink;
+    url.textContent = getDomainName(resource.resourceLink);
+    clone.querySelector('.resource-category').textContent =
+      resource.resourceCategory;
+    clone.querySelector('.resource-text').textContent =
+      resource.resourceDescription;
+    clone.querySelector('.resource-timestamp').textContent = formatDateTime(
+      resource.updatedAt,
+    );
+
+    resourceContent.appendChild(clone);
+  });
+}
+
+function getDomainName(urlString) {
+  try {
+    const url = new URL(urlString);
+    return url.hostname.replace(/^www\./, '');
+  } catch (error) {
+    return urlString;
+  }
 }
