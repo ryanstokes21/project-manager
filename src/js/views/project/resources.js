@@ -78,6 +78,10 @@ function renderResources(content, project) {
       resource.updatedAt,
     );
 
+    clone.querySelector('.edit-resource').addEventListener('click', () => {
+      editResourceForm(content, project, resource);
+    });
+
     resourceContent.appendChild(clone);
   });
 }
@@ -89,4 +93,44 @@ function getDomainName(urlString) {
   } catch (error) {
     return urlString;
   }
+}
+
+function editResourceForm(content, project, resource) {
+  const editResourceTemplate = document.getElementById(
+    'resource-form-template',
+  );
+  const clone = editResourceTemplate.content.cloneNode(true);
+
+  clone.querySelector('#resource-name').value = resource.resourceName;
+  clone.querySelector('#link').value = resource.resourceLink;
+  clone.querySelector('#resource-category').value = resource.resourceCategory;
+  clone.querySelector('#resource-description').value =
+    resource.resourceDescription;
+
+  content.replaceChildren(clone);
+
+  const cancelResource = document.getElementById('cancel-resource');
+  const form = document.getElementById('resource-form');
+
+  cancelResource.addEventListener('click', () => {
+    initDetailResources(content, project);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    editResource(form, project, resource);
+    initDetailResources(content, project);
+  });
+}
+
+function editResource(form, project, resource) {
+  const formData = new FormData(form);
+
+  Object.assign(resource, Object.fromEntries(formData));
+
+  resource.updatedAt = new Date().toISOString();
+  project.updatedAt = resource.updatedAt;
+
+  saveProjects(projects);
 }
