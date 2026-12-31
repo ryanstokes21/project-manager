@@ -8,6 +8,8 @@ export function initDetailTask(content, project) {
 
   content.replaceChildren(clone);
 
+  renderTasks(content, project);
+
   const addTask = document.getElementById('add-project-task');
 
   addTask.addEventListener('click', () => {
@@ -51,4 +53,24 @@ function createTask(form, project) {
   project.updatedAt = new Date().toISOString();
 
   saveProjects(projects);
+}
+
+function renderTasks(content, project) {
+  const projectTaskContent = document.getElementById('project-task-content');
+  const taskCardTemplate = document.getElementById('task-card-template');
+
+  if (project.tasks.length === 0) return;
+
+  project.tasks.forEach((task) => {
+    const clone = taskCardTemplate.content.cloneNode(true);
+
+    clone.querySelector('.task-name').textContent = task.taskName;
+    clone.querySelector('.task-description').textContent = task.taskDescription;
+    clone.querySelector('.task-status').textContent = task.taskStatus;
+    clone.querySelector('.task-phase').taskContent = task.phaseId;
+    clone.querySelector('.task-priority').textContent = task.taskPriority;
+    clone.querySelector('.task-due-date').textContent = task.taskDueDate;
+
+    projectTaskContent.appendChild(clone);
+  });
 }
