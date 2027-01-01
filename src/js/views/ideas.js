@@ -11,7 +11,7 @@ export function initIdeas(content) {
 
   console.log(ideas);
 
-  RenderIdeas(content);
+  renderIdeas(content);
 
   const addIdea = document.getElementById('add-idea');
 
@@ -55,7 +55,7 @@ function createIdea(form) {
   saveIdeas(ideas);
 }
 
-function RenderIdeas(content) {
+function renderIdeas(content) {
   const ideasContent = document.getElementById('ideas-content');
   const ideaCardTemplate = document.getElementById('idea-card-template');
 
@@ -92,11 +92,11 @@ function editIdeaForm(content, idea) {
   const ideasFromTemplate = document.getElementById('ideas-form-template');
   const clone = ideasFromTemplate.content.cloneNode(true);
 
-  clone.querySelector('.idea-name').value = idea.ideaName;
-  clone.querySelector('.idea-description').value = idea.ideaDescription;
-  clone.querySelector('.idea-type').value = idea.ideaType;
-  clone.querySelector('.idea-status').value = idea.ideaStatus;
-  clone.querySelector('.idea-priority').value = idea.ideaPriority;
+  clone.querySelector('#idea-name').value = idea.ideaName;
+  clone.querySelector('#idea-description').value = idea.ideaDescription;
+  clone.querySelector('#idea-type').value = idea.ideaType;
+  clone.querySelector('#idea-status').value = idea.ideaStatus;
+  clone.querySelector('#idea-priority').value = idea.ideaPriority;
 
   content.replaceChildren(clone);
 
