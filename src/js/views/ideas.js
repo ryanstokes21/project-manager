@@ -9,6 +9,10 @@ export function initIdeas(content) {
 
   content.replaceChildren(clone);
 
+  console.log(ideas);
+
+  RenderIdeas(content);
+
   const addIdea = document.getElementById('add-idea');
 
   addIdea.addEventListener('click', () => {
@@ -47,12 +51,17 @@ function createIdea(form) {
     updatedAt: new Date().toISOString(),
   };
 
-  saveIdeas(idea);
+  ideas.push(idea);
+  saveIdeas(ideas);
 }
 
 function RenderIdeas(content) {
   const ideasContent = document.getElementById('ideas-content');
   const ideaCardTemplate = document.getElementById('idea-card-template');
+
+  if (ideas.length === 0) return;
+
+  ideasContent.replaceChildren();
 
   ideas.forEach((idea) => {
     const clone = ideaCardTemplate.content.cloneNode(true);
@@ -63,17 +72,24 @@ function RenderIdeas(content) {
     clone.querySelector('.idea-description').textContent = idea.ideaDescription;
     clone.querySelector('.idea-priority').textContent = idea.ideaPriority;
     clone.querySelector('.idea-created').textContent = formatDate(
-      idea.createdAt,
+      idea.updatedAt,
     );
 
-    clone.querySelector('.edit-idea').addEventListener('click', () => {});
+    clone.querySelector('.edit-idea').addEventListener('click', () => {
+      editIdeaForm(content, idea);
+    });
 
-    clone.querySelector('.delete-idea').addEventListener('click', () => {});
+    clone.querySelector('.delete-idea').addEventListener('click', () => {
+      deleteIdea(idea.id);
+      initIdeas(content);
+    });
+
+    ideasContent.appendChild(clone);
   });
 }
 
 function editIdeaForm(content, idea) {
-  const ideasFromTemplate = document.getElementById('.ideas-form-template');
+  const ideasFromTemplate = document.getElementById('ideas-form-template');
   const clone = ideasFromTemplate.content.cloneNode(true);
 
   clone.querySelector('.idea-name').value = idea.ideaName;
@@ -81,4 +97,38 @@ function editIdeaForm(content, idea) {
   clone.querySelector('.idea-type').value = idea.ideaType;
   clone.querySelector('.idea-status').value = idea.ideaStatus;
   clone.querySelector('.idea-priority').value = idea.ideaPriority;
+
+  content.replaceChildren(clone);
+
+  const cancelIdea = document.getElementById('cancel-idea');
+  const form = document.getElementById('idea-form');
+
+  cancelIdea.addEventListener('click', () => {
+    initIdeas(content);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    editIdea(form, idea);
+    initIdeas(content);
+  });
+}
+
+function editIdea(form, idea) {
+  const formData = new FormData(form);
+
+  Object.assign(idea, Object.fromEntries(formData));
+
+  idea.updatedAt = new Date().toISOString();
+
+  saveIdeas(ideas);
+}
+
+function deleteIdea(ideaId) {
+  const index = ideas.findIndex((idea) => idea.id === ideaId);
+
+  if (index === -1) return;
+
+  ideas.splice(index, 1);
+  saveIdeas(ideas);
 }
